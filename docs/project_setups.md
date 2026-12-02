@@ -33,8 +33,8 @@ Measure whether the ad improves conversion rate versus the PSA, and recommend wh
 The advertising campaign will be considered a statistically supported improvement if the observed conversion lift is positive, the two-sided hypothesis test is statistically significant at α = 0.05, and the confidence interval for the conversion lift supports an improvement that is meaningful for the business
 
 ## 8. Assumptions and Known Issues
-- Users assumed randomly assigned (not confirmed in the dataset)
-- Group imbalance: Treatment and control are highly imbalanced (~96% vs ~4%), which may reduce statistical efficiency and increase uncertainty in the control estimate.
-- Randomisation: Random assignment is assumed but cannot be verified from the available data.
-- Exposure: total_ads represents observed ad exposure. It should not be interpreted as a randomly assigned treatment dose.
-- Missing business outcomes: Revenue, costs, profit and other guardrail metrics are unavailable.
+- **Randomisation:** Users are assumed to be randomly assigned to groups, but this cannot be verified from the available data. A Sample Ratio Mismatch check will be run as a partial sanity check.
+- **Group imbalance:** Treatment and control are highly imbalanced (~96% vs ~4%). This does not bias the estimate but reduces statistical efficiency and widens uncertainty, mainly in the control estimate.
+- **Exposure and timing variables:** `total ads`, `most ads day` and `most ads hour` are observed after assignment, not randomly assigned. Segment analyses using them are descriptive and should not be read as causal effects.
+- **Missing business outcomes:** Revenue, costs, profit and other guardrail metrics are unavailable, so the practical value of any lift cannot be assessed in monetary terms.
+- **Missing experiment metadata:** Test duration, dates and the assignment mechanism are not provided.
